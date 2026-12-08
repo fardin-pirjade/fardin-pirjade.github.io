@@ -1,0 +1,56 @@
+---
+import { person } from '../data/site';
+---
+
+<footer id="contact" class="footer">
+  <div class="wrap inner">
+    <p class="kicker">Contact</p>
+    <h2 class="h-display cta">Building embedded, IoT or robotics products? I'll bring the whole stack to your team.</h2>
+    <p class="cta-sub">From the first schematic to firmware running in the field. Reach out and let's talk about what you're building.</p>
+    <div class="actions">
+      <a href={`mailto:${person.email}`} class="btn btn-light">Email</a>
+      {person.phone && (
+        <a href={`tel:${person.phone.replace(/\s+/g, '')}`} class="btn btn-outline-light">Call {person.phone}</a>
+      )}
+      <a href={person.linkedin} class="btn btn-outline-light" rel="me noopener" target="_blank">LinkedIn</a>
+      <a href={person.github} class="btn btn-outline-light" rel="me noopener" target="_blank">GitHub</a>
+    </div>
+    <dl class="strip">
+      <div><dt>Email</dt><dd><a href={`mailto:${person.email}`}>{person.email}</a></dd></div>
+      {person.phone && <div><dt>Phone</dt><dd><a href={`tel:${person.phone.replace(/\s+/g, '')}`}>{person.phone}</a></dd></div>}
+      <div><dt>Location</dt><dd>{person.location}</dd></div>
+      <div><dt>Amateur radio</dt><dd>{person.callsign}</dd></div>
+      <div><dt>Last revised</dt><dd>{person.lastRevised}</dd></div>
+    </dl>
+    <p class="sign">73 de {person.callsign}</p>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--navy); color: var(--page); }
+  .inner { padding-top: 80px; padding-bottom: 40px; }
+  .kicker { margin: 0 0 16px; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #d98c55; }
+  .cta { margin: 0; font-size: clamp(30px, 4vw, 52px); line-height: 1.1; max-width: 24ch; }
+  .cta-sub { margin: 20px 0 0; font-size: 18px; line-height: 1.6; color: var(--footer-muted); max-width: 52ch; }
+  .actions { margin-top: 36px; display: flex; gap: 16px; flex-wrap: wrap; }
+  .strip a { color: var(--page); overflow-wrap: anywhere; }
+  .strip a:hover { color: #d98c55; }
+  .strip {
+    margin: 72px 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1px;
+    background: var(--footer-line);
+    border: 1px solid var(--footer-line);
+    font-size: 14px;
+  }
+  .strip > div { padding: 14px 16px; background: var(--navy); }
+  dt { color: var(--footer-muted); }
+  dd { margin: 2px 0 0; }
+  .sign { margin: 20px 0 0; font-size: 13px; color: var(--footer-muted); }
+
+  @media (max-width: 760px) {
+    .inner { padding-top: 56px; }
+    .strip { grid-template-columns: 1fr; margin-top: 48px; }
+  }
+</style>

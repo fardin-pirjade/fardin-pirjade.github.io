@@ -1,0 +1,533 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { person, education, categories, mosaic, highlights, stack, jobs, skills, certifications } from '../data/site';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const bySlug = Object.fromEntries(projects.map((p) => [p.id, p]));
+
+const filters = categories.map((c) => ({
+  ...c,
+  count: c.id === 'all' ? projects.length : projects.filter((p) => p.data.cats.includes(c.id as any)).length,
+}));
+---
+
+<Base image={bySlug['air-quality-monitor']?.data.cover}>
+  <!-- Hero -->
+  <section id="top" class="wrap hero">
+    <div class="hero-text">
+      <p class="avail"><span class="live" aria-hidden="true"></span>{person.availability}</p>
+      <h1 class="h-display">{person.headline}</h1>
+      <p class="lede">{person.intro}</p>
+      <div class="hero-cta">
+        <a href="#work" class="btn btn-solid">See what I've built</a>
+        <a href={person.resume} class="btn btn-ghost" download>Download resume</a>
+      </div>
+    </div>
+    <div class="mosaic">
+      {
+        mosaic.map((m) => {
+          const proj = bySlug[m.project];
+          return (
+            <a href={proj ? `/projects/${m.project}/` : '#work'} class:list={['tile', { big: m.big }]}>
+              <Photo src={proj?.data.cover} alt={m.label} hint={m.label} class="tile-photo" eager={m.big} />
+              {proj?.data.cover && <span class="tile-label">{m.label}</span>}
+            </a>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <!-- Highlights -->
+  <section class="wrap" aria-label="Highlights">
+    <dl class="stats">
+      {
+        highlights.map((h) => (
+          <div class="stat">
+            <dt class="stat-n">{h.n}</dt>
+            <dd class="stat-l">{h.label}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <!-- What I bring: the full stack -->
+  <section class="wrap chain-section" aria-labelledby="stack-title">
+    <h2 id="stack-title" class="stack-title">One engineer, the whole stack</h2>
+    <p class="stack-sub">I work across every layer of a connected device, so the pieces fit together from day one.</p>
+    <div class="chain-wrap">
+      <div class="chain-line" aria-hidden="true"></div>
+      <ol class="chain">
+        {
+          stack.map((s) => (
+            <li>
+              <span class="node" aria-hidden="true"><span></span></span>
+              <span class="stage">{s.name}</span>
+              <span class="proof">{s.proof}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="work" class="band">
+    <div class="wrap section">
+      <div class="work-head">
+        <div>
+          <p class="kicker">01 · Work</p>
+          <h2 class="h-section">Projects</h2>
+          <p class="sub">Built across internships, work experience, college teams and my own bench. Pick an area to see the work that matters to your team.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter projects by area">
+          {
+            filters.map((f, i) => (
+              <button type="button" class="filter" data-filter={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+                {f.label} <span class="count">{f.count}</span>
+              </button>
+            ))
+          }
+        </div>
+      </div>
+      <p class="sr-status" aria-live="polite"></p>
+      <div class="grid" data-filter="all">
+        {projects.map((p) => <ProjectCard project={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" class="bordered">
+    <div class="wrap section split">
+      <div class="exp-side">
+        <p class="kicker">02 · Career</p>
+        <h2 class="h-section">Experience</h2>
+        <div class="side-block">
+          <h3>Education</h3>
+          <p>{education}</p>
+        </div>
+        <div class="side-block">
+          <h3>Certifications</h3>
+          <ul class="certs">
+            {
+              certifications.map((c) => (
+                <li>
+                  <span class="cert-name">{c.name}</span>
+                  <span class="cert-by">{[c.by, c.year].filter(Boolean).join(', ')}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+      <ol class="timeline">
+        {
+          jobs.map((j) => (
+            <li class:list={['job', { current: j.when.endsWith('now') }]}>
+              <span class="dot" aria-hidden="true" />
+              <p class="when mono">
+                {j.when}
+                {j.when.endsWith('now') && <span class="now-tag">Current</span>}
+              </p>
+              <div class="job-card">
+                <h3 class="role">{j.role}</h3>
+                <p class="org">{j.org}</p>
+                {j.promoted && (
+                  <ol class="promo" aria-label="Role progression">
+                    {j.promoted.map((r, i) => (
+                      <li class:list={['promo-step', { now: i === j.promoted!.length - 1 }]}>
+                        <span class="promo-when mono">{r.when}</span>
+                        <span class="promo-role">{r.role}</span>
+                      </li>
+                    ))}
+                  </ol>
+                )}
+                <p class="job-what">{j.what}</p>
+                {j.built.length > 0 && (
+                  <div class="chips">
+                    {j.built.map((slug) => {
+                      const proj = bySlug[slug];
+                      if (!proj) return null;
+                      return (
+                        <a href={`/projects/${slug}/`} class="chip">
+                          <Photo src={proj.data.cover} alt="" hint="" class="chip-photo" />
+                          {proj.data.title}
+                        </a>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="bordered">
+    <div class="wrap section">
+      <p class="kicker">03 · Toolbox</p>
+      <h2 class="h-section skills-title">Skills</h2>
+      <div class="skills">
+        {
+          skills.map((s) => (
+            <div class="skill">
+              <h3>{s.h}</h3>
+              <ul class="skill-tags">
+                {s.items.split(', ').map((t) => <li>{t}</li>)}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Hero */
+  .hero {
+    padding-top: 48px;
+    padding-bottom: 32px;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 56px;
+    align-items: center;
+  }
+  h1 { margin: 0; font-size: clamp(36px, 4.6vw, 64px); line-height: 1.04; }
+  .lede { margin: 24px 0 0; font-size: 19px; line-height: 1.6; color: var(--text); max-width: 46ch; }
+  .hero-cta { margin-top: 32px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .avail {
+    margin: 0 0 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    padding: 7px 14px 7px 12px;
+    border: 1px solid var(--line);
+    background: var(--band);
+    border-radius: 999px;
+  }
+  .live { width: 8px; height: 8px; flex: none; border-radius: 50%; background: #1f8a4c; box-shadow: 0 0 0 0 rgba(31, 138, 76, 0.5); animation: pulse 2.2s ease-out infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(31, 138, 76, 0.45); } 70%, 100% { box-shadow: 0 0 0 8px rgba(31, 138, 76, 0); } }
+  @media (prefers-reduced-motion: reduce) { .live { animation: none; } }
+
+  .mosaic { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 150px; gap: 10px; }
+  .tile { position: relative; display: block; text-decoration: none; border: 1px solid var(--line); }
+  .tile.big { grid-column: span 2; grid-row: span 2; }
+  .tile :global(.tile-photo) { height: 100%; }
+  .tile:hover { border-color: var(--navy); }
+  .tile-label {
+    position: absolute;
+    left: 8px;
+    bottom: 8px;
+    background: rgba(19, 34, 58, 0.85);
+    color: var(--page);
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+
+  /* Highlights */
+  .stats {
+    margin: 40px 0 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .stat { padding: 24px 24px 24px 0; }
+  .stat + .stat { padding-left: 24px; border-left: 1px solid var(--line); }
+  .stat-n { font-size: 44px; font-weight: 700; font-stretch: 120%; line-height: 1; color: var(--navy); }
+  .stat-l { margin: 10px 0 0; font-size: 15px; line-height: 1.45; color: var(--text); max-width: 26ch; }
+
+  /* Stack chain */
+  .chain-section { padding-top: 72px; padding-bottom: 88px; }
+  .stack-title { margin: 0; font-size: 28px; font-weight: 650; font-stretch: 118%; text-align: center; }
+  .stack-sub { margin: 10px auto 48px; font-size: 17px; color: var(--text); text-align: center; max-width: 56ch; line-height: 1.5; }
+  .chain-wrap { position: relative; }
+  .chain-line {
+    position: absolute;
+    top: 10px;
+    left: calc(100% / 10);
+    right: calc(100% / 10);
+    height: 3px;
+    background: var(--accent);
+    transform-origin: left center;
+    animation: trace 1.6s cubic-bezier(0.6, 0, 0.2, 1) 0.3s both;
+  }
+  @keyframes trace { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @media (prefers-reduced-motion: reduce) { .chain-line { animation: none; } }
+  .chain {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 24px 20px;
+    position: relative;
+  }
+  .chain li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
+  .node {
+    width: 22px;
+    height: 22px;
+    border: 3px solid var(--accent);
+    background: var(--page);
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .node span { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .stage { font-weight: 650; font-size: 17px; font-stretch: 112%; margin-top: 6px; }
+  .proof { font-size: 14px; line-height: 1.45; color: var(--muted); max-width: 24ch; }
+
+  /* Sections */
+  .section { padding-top: 80px; padding-bottom: 80px; }
+  .band { border-top: 1px solid var(--line); background: var(--band); }
+  .bordered { border-top: 1px solid var(--line); }
+
+  /* Projects */
+  .work-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+  .sub { margin: 12px 0 0; font-size: 17px; color: var(--text); max-width: 60ch; line-height: 1.5; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filter {
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 10px 14px;
+    border-radius: 2px;
+    min-height: 44px;
+    background: var(--band);
+    color: var(--navy);
+    border: 1.5px solid var(--line-strong);
+  }
+  .filter:hover { border-color: var(--navy); }
+  .filter[aria-pressed='true'] { background: var(--navy); color: var(--page); border-color: var(--navy); }
+  .count { opacity: 0.7; }
+  .sr-status { position: absolute; left: -9999px; }
+  .grid {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-flow: dense;
+    gap: 28px;
+  }
+  .grid :global(.card[hidden]) { display: none; }
+
+  /* Experience */
+  .split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 56px; align-items: start; }
+  .exp-side { position: sticky; top: 96px; }
+  .side-block { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .side-block h3 { margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  .side-block p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--text); max-width: 36ch; }
+  .certs { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .certs li { display: flex; flex-direction: column; gap: 2px; }
+  .cert-name { font-size: 15px; font-weight: 600; line-height: 1.4; }
+  .cert-by { font-size: 14px; color: var(--muted); line-height: 1.4; }
+
+  .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+  /* Line from each dot down to the next one; it stops at the last dot. */
+  .job:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 12px;
+    bottom: -4px;
+    width: 2px;
+    background: var(--line-strong);
+  }
+  .job { position: relative; padding: 0 0 28px 40px; }
+  .job:last-child { padding-bottom: 0; }
+  .dot {
+    position: absolute;
+    left: 0;
+    top: 4px;
+    width: 16px;
+    height: 16px;
+    background: var(--page);
+    border: 2px solid var(--line-strong);
+    border-radius: 50%;
+  }
+  .job.current .dot { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 4px rgba(168, 86, 30, 0.15); }
+  .when { margin: 0 0 10px; font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 10px; }
+  .now-tag {
+    font-family: 'Archivo', system-ui, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 2px;
+    color: var(--accent);
+    background: rgba(168, 86, 30, 0.1);
+  }
+  .job-card {
+    background: var(--band);
+    border: 1px solid var(--line);
+    padding: 22px 24px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .job-card:hover { border-color: var(--line-strong); box-shadow: 0 8px 24px -16px rgba(19, 34, 58, 0.35); }
+  .role { margin: 0; font-size: 20px; font-weight: 650; font-stretch: 110%; }
+  .org { margin: 4px 0 0; font-size: 15px; color: var(--muted); }
+  .promo {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+  .promo-step {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 14px;
+    border: 1px solid var(--line-strong);
+    background: var(--card);
+    position: relative;
+  }
+  .promo-step + .promo-step { margin-left: 28px; }
+  .promo-step + .promo-step::before {
+    content: '→';
+    position: absolute;
+    left: -21px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .promo-when { font-size: 12px; color: var(--muted); }
+  .promo-role { font-size: 14px; font-weight: 650; color: var(--text); }
+  .promo-step.now { border-color: var(--accent); background: rgba(168, 86, 30, 0.06); }
+  .promo-step.now .promo-role { color: var(--accent); }
+  .job-what { margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: var(--text); max-width: 62ch; }
+  .chips { margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    border: 1px solid var(--line);
+    background: var(--band);
+    padding: 6px 12px 6px 6px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .chip:hover { border-color: var(--navy); }
+  .chip :global(.chip-photo) { width: 40px; height: 30px; flex: none; }
+
+  /* Skills */
+  .skills-title { margin-bottom: 40px; }
+  .skills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; }
+  .skill { border-top: 3px solid var(--navy); padding-top: 16px; }
+  .skill h3 { margin: 0 0 12px; font-size: 18px; font-weight: 650; }
+  .skill-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-tags li {
+    font-size: 14px;
+    line-height: 1.3;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    background: var(--band);
+    color: var(--text);
+    border-radius: 2px;
+  }
+
+  /* Tablet */
+  @media (max-width: 900px) {
+    .hero, .split { grid-template-columns: 1fr; }
+    .exp-side { position: static; }
+    .hero { gap: 40px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .chain { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stat:nth-child(3) { padding-left: 0; border-left: 0; }
+    .stat:nth-child(-n + 2) { border-bottom: 1px solid var(--line); }
+    .chain-line { display: none; }
+    .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  /* Phone */
+  @media (max-width: 640px) {
+    .hero { padding-top: 24px; }
+    .lede { font-size: 17px; }
+    .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 120px; }
+    .tile:last-child { grid-column: span 2; }
+    .chain-section { padding-top: 48px; padding-bottom: 56px; }
+    .stack-title, .stack-sub { text-align: left; }
+    .stack-title { font-size: 24px; }
+    .stack-sub { margin: 8px 0 28px; font-size: 16px; }
+    .stats { margin-top: 32px; }
+    .stat { padding: 18px 12px 18px 0; }
+    .stat + .stat { padding-left: 12px; }
+    .stat:nth-child(3) { padding-left: 0; }
+    .stat-n { font-size: 32px; }
+    .stat-l { font-size: 13px; }
+    .chain { grid-template-columns: 1fr; gap: 0; border-left: 3px solid var(--accent); margin-left: 9px; }
+    .chain li {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: baseline;
+      text-align: left;
+      gap: 4px 12px;
+      padding: 0 0 18px 20px;
+      position: relative;
+    }
+    .chain li:last-child { padding-bottom: 0; }
+    .node { position: absolute; left: -12.5px; top: 0; }
+    .stage { margin-top: 0; }
+    .proof { max-width: none; flex-basis: 100%; }
+    .section { padding-top: 56px; padding-bottom: 56px; }
+    .filters { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter) 4px; width: calc(100% + 2 * var(--gutter)); }
+    .filter { flex: none; }
+    .grid { grid-template-columns: 1fr; gap: 20px; margin-top: 28px; }
+    .job { padding-left: 30px; }
+    .job-card { padding: 18px 16px; }
+    .promo-step + .promo-step { margin-left: 0; margin-top: 22px; }
+    .promo { flex-direction: column; align-items: flex-start; }
+    .promo-step + .promo-step::before { content: '↓'; left: 14px; top: -20px; transform: none; }
+    .avail { font-size: 13px; border-radius: 16px; align-items: flex-start; }
+    .live { margin-top: 5px; }
+    .skills { grid-template-columns: 1fr; gap: 28px; }
+  }
+</style>
+
+<script>
+  const grid = document.querySelector<HTMLElement>('.grid');
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter');
+  const status = document.querySelector('.sr-status');
+
+  function apply(id: string) {
+    if (!grid) return;
+    grid.dataset.filter = id;
+    let shown = 0;
+    grid.querySelectorAll<HTMLElement>('.card').forEach((card) => {
+      const match = id === 'all' || (card.dataset.cats ?? '').split(' ').includes(id);
+      card.hidden = !match;
+      if (match) shown++;
+    });
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === id)));
+    if (status) status.textContent = `${shown} projects shown`;
+  }
+
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const id = b.dataset.filter ?? 'all';
+      apply(id);
+      history.replaceState(null, '', id === 'all' ? location.pathname : `?area=${id}#work`);
+    })
+  );
+
+  // Allow sharing a filtered view, e.g. /?area=pcb#work
+  const initial = new URLSearchParams(location.search).get('area');
+  if (initial && [...buttons].some((b) => b.dataset.filter === initial)) apply(initial);
+</script>

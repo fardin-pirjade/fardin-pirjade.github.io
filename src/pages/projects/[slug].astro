@@ -1,0 +1,165 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+import { person, categories } from '../../data/site';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: {
+      project,
+      prev: projects[i - 1] ?? null,
+      next: projects[i + 1] ?? null,
+    },
+  }));
+}
+
+const { project, prev, next } = Astro.props;
+const p = project.data;
+const { Content } = await render(project);
+const areaLabels = p.cats.map((c) => categories.find((x) => x.id === c)?.label ?? c);
+---
+
+<Base title={`${p.title} | ${person.name}`} description={p.summary} image={p.cover}>
+  <article class="wrap detail">
+    <a href="/#work" class="back">&larr; All projects</a>
+
+    <header class="head">
+      <p class="where">{p.where}</p>
+      <h1 class="h-display">{p.title}</h1>
+      <p class="summary">{p.summary}</p>
+    </header>
+
+    <dl class="facts">
+      <div><dt>Built at</dt><dd>{p.where}</dd></div>
+      <div><dt>Tech</dt><dd class="mono">{p.tech}</dd></div>
+      <div>
+        <dt>Area</dt>
+        <dd>{areaLabels.map((l, i) => <>{i > 0 && ', '}<a href={`/?area=${p.cats[i]}#work`}>{l}</a></>)}</dd>
+      </div>
+    </dl>
+
+    {
+      p.cover && !p.video ? (
+        <a href={p.cover} class="cover-link" target="_blank" rel="noopener">
+          <img class="cover-img" src={p.cover} alt={p.coverAlt ?? p.title} loading="eager" />
+        </a>
+      ) : !p.video ? (
+        <Photo alt={p.title} hint={`Photo: ${p.photoHint}`} class="cover" />
+      ) : null
+    }
+
+    {
+      p.video && (
+        <figure class="video">
+          <video src={`${p.video.src}#t=${p.video.frame}`} controls playsinline preload="metadata" data-rewind />
+          <script is:inline>
+            // Show a real frame before playing, but start playback from the beginning.
+            document.querySelectorAll('video[data-rewind]').forEach((v) =>
+              v.addEventListener('play', function once() {
+                v.removeEventListener('play', once);
+                v.currentTime = 0;
+              })
+            );
+          </script>
+          {p.video.caption && <figcaption>{p.video.caption}</figcaption>}
+        </figure>
+      )
+    }
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    {
+      p.gallery.length > 0 && (
+        <section class="gallery" aria-label="More photos">
+          {p.gallery.map((g) => (
+            <figure>
+              <a href={g.src} target="_blank" rel="noopener">
+                <img src={g.src} alt={g.caption ?? p.title} loading="lazy" decoding="async" />
+              </a>
+              {g.caption && <figcaption>{g.caption}</figcaption>}
+            </figure>
+          ))}
+        </section>
+      )
+    }
+
+    {
+      p.links.length > 0 && (
+        <div class="links">
+          {p.links.map((l) => (
+            <a href={l.url} class="btn btn-ghost" target="_blank" rel="noopener">{l.label}</a>
+          ))}
+        </div>
+      )
+    }
+
+    <nav class="pager" aria-label="More projects">
+      {prev ? <a href={`/projects/${prev.id}/`} class="pg"><span>Previous</span>{prev.data.title}</a> : <span />}
+      {next ? <a href={`/projects/${next.id}/`} class="pg pg-next"><span>Next</span>{next.data.title}</a> : <span />}
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .detail { padding-top: 24px; padding-bottom: 96px; max-width: 980px; }
+  .back { display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px; padding: 8px 0; }
+  .head { margin-top: 24px; }
+  .where { margin: 0; color: var(--accent); font-weight: 600; font-size: 15px; }
+  h1 { margin: 10px 0 0; font-size: clamp(34px, 5vw, 56px); line-height: 1.05; }
+  .summary { margin: 18px 0 0; font-size: 19px; line-height: 1.6; color: var(--text); max-width: 60ch; }
+
+  .facts {
+    margin: 32px 0 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .facts > div { padding: 14px 24px 14px 0; }
+  .facts > div + div { padding-left: 24px; border-left: 1px solid var(--line); }
+  dt { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  dd { margin: 0; font-size: 14px; }
+
+  .detail :global(.cover) { margin-top: 32px; height: clamp(240px, 45vw, 520px); border: 1px solid var(--line); }
+  .cover-link { display: block; margin-top: 32px; border: 1px solid var(--line); background: #e6eaee; }
+  .cover-img { width: 100%; max-height: 620px; object-fit: contain; }
+  .video { margin: 32px 0 0; border: 1px solid var(--line); background: #0b1220; }
+  .video video { width: 100%; max-height: 620px; display: block; }
+  .video figcaption { padding: 10px 12px; font-size: 14px; color: var(--muted); background: var(--band); }
+
+  .prose { margin-top: 40px; font-size: 17px; line-height: 1.7; color: var(--text); max-width: 68ch; }
+  .prose :global(h2) { color: var(--navy); font-size: 24px; font-weight: 650; font-stretch: 112%; margin: 40px 0 8px; }
+  .prose :global(h2:first-child) { margin-top: 0; }
+  .prose :global(strong) { color: var(--navy); }
+  .prose :global(ul) { padding-left: 20px; }
+  .prose :global(li) { margin: 6px 0; }
+  .prose :global(li::marker) { color: var(--accent); }
+
+  .gallery { margin-top: 48px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .gallery figure { margin: 0; border: 1px solid var(--line); background: var(--band); }
+  .gallery a { display: block; background: #e6eaee; }
+  .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
+  .gallery figcaption { padding: 10px 12px; font-size: 14px; color: var(--muted); }
+
+  .links { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .pager { margin-top: 72px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; border-top: 1px solid var(--line); padding-top: 24px; }
+  .pg { text-decoration: none; font-weight: 650; font-size: 18px; display: flex; flex-direction: column; gap: 4px; }
+  .pg span { font-size: 13px; font-weight: 500; color: var(--muted); }
+  .pg-next { text-align: right; }
+
+  @media (max-width: 640px) {
+    .facts { grid-template-columns: 1fr; }
+    .facts > div, .facts > div + div { padding: 12px 0; border-left: 0; }
+    .facts > div + div { border-top: 1px solid var(--line); }
+    .summary { font-size: 17px; }
+    .gallery { grid-template-columns: 1fr; }
+    .pager { grid-template-columns: 1fr; }
+    .pg-next { text-align: left; }
+  }
+</style>

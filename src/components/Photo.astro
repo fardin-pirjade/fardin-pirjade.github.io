@@ -1,0 +1,53 @@
+---
+// Shows a real photo when `src` is set, a still frame of `video` when only a video exists,
+// otherwise a striped placeholder with a hint.
+interface Props {
+  src?: string;
+  video?: { src: string; frame?: number };
+  alt: string;
+  hint?: string;
+  class?: string;
+  eager?: boolean;
+}
+const { src, video, alt, hint, class: cls = '', eager = false } = Astro.props;
+---
+
+{
+  src ? (
+    <div class={`photo ${cls}`}>
+      <img class="ph-img" src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    </div>
+  ) : video ? (
+    <div class={`photo ${cls}`}>
+      <video
+        class="ph-img"
+        src={`${video.src}#t=${video.frame ?? 1}`}
+        muted
+        playsinline
+        preload="metadata"
+        aria-label={alt}
+      />
+      <span class="play" aria-hidden="true">&#9654; Video</span>
+    </div>
+  ) : (
+    <div class={`photo ph ${cls}`} role="img" aria-label={`Photo coming soon: ${alt}`}>
+      <span>{hint ?? alt}</span>
+    </div>
+  )
+}
+
+<style>
+  .photo { position: relative; overflow: hidden; display: flex; align-items: flex-end; background: #e6eaee; }
+  .photo span { padding: 12px; }
+  .play {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    padding: 4px 10px !important;
+    background: rgba(19, 34, 58, 0.85);
+    color: #f3f5f6;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 2px;
+  }
+</style>
