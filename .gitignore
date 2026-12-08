@@ -1,4 +1,4 @@
-node_modules/
+﻿node_modules/
 dist/
 .astro/
 .env
@@ -9,3 +9,6 @@ Project Images/
 
 # Private planning notes
 PORTFOLIO_BRIEF.md
+
+# Originals; the licence shows a home address and date of birth
+/Certificates/

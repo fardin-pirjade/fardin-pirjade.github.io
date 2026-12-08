@@ -1,7 +1,7 @@
 ---
 title: FRC competition robots
 where: The Innovation Story internship
-summary: Built and programmed 5 FIRST Robotics Competition robots with 3 teams. Two of the teams won their Regionals and competed at the World Championship in Houston.
+summary: Worked on 5 FIRST Robotics Competition robots with 3 teams. Two of the teams won their Regionals and competed at the World Championship in Houston.
 tech: Robot code, CAN, Kraken motors, Talon FX
 cats: [robotics]
 order: 2
@@ -13,7 +13,7 @@ coverAlt: FRC robot for team Binary Bolts during wiring
 award:
   kicker: FIRST Robotics Competition 2026
   title: Regional winner
-  text: This is my winner's medal from the 2026 FRC Regional. Two of the teams I built and programmed robots with won the Ankara and Başkent Regionals in Türkiye and went on to compete at the FIRST World Championship in Houston, USA.
+  text: This is my winner's medal from the 2026 FRC Regional. Two of the teams whose robots I worked on won the Ankara and Başkent Regionals in Türkiye and went on to compete at the FIRST World Championship in Houston, USA.
   images:
     - src: /images/projects/frc-robots/medal-front.webp
       alt: FRC 2026 winner's medal, front, with the REBUILT season logo
@@ -21,6 +21,9 @@ award:
     - src: /images/projects/frc-robots/medal-back.webp
       alt: FRC 2026 winner's medal, back, reading FIRST Robotics Competition 2026
       caption: FIRST Robotics Competition 2026
+links:
+  - label: Internship certificate (PDF)
+    url: /certificates/frc-internship.pdf
 gallery:
   - src: /images/projects/frc-robots/binary-bolts-1.webp
     caption: Binary Bolts robot with its wiring routed in protective sleeving
@@ -40,10 +43,10 @@ During my internship at The Innovation Story, I worked with three leading Indian
 
 ## What I worked on
 
-- **Robot programming:** wrote, tested and debugged the code that runs the whole robot. I can program a complete FRC robot on my own.
-- **Autonomous path planning:** planned the paths the robots follow on their own during the autonomous period of each match.
-- **Vision:** set up computer vision on the robots.
-- **Wiring harnesses:** power distribution, CAN wiring to the motor controllers, and sensor connections.
+- **Robot programming:** worked on the robot code, writing, testing and debugging it. I can program a complete FRC robot on my own.
+- **Autonomous path planning:** worked on the paths the robots follow on their own during the autonomous period of each match.
+- **Vision:** helped set up computer vision on the robots.
+- **Wiring harnesses:** worked on power distribution, CAN wiring to the motor controllers, and sensor connections.
 
 ## Result
 

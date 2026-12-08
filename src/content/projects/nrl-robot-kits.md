@@ -9,6 +9,8 @@ photoHint: kit robot
 cover: /images/projects/nrl-robot-kits/nrl-robot.webp
 coverAlt: National Robotics League robot with an ESP32 control board and servo gripper
 links:
+  - label: Internship certificate (PDF)
+    url: /certificates/nrl-internship.pdf
   - label: NRL robot code on GitHub
     url: https://github.com/fardin-pirjade/NRL
 ---

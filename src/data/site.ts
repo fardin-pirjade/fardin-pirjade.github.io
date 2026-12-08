@@ -7,7 +7,6 @@ export const person = {
   headline: 'Embedded systems, IoT, PCB design and robotics.',
   intro:
     "I'm Fardin, an electronics engineer who builds complete products, not just parts of them. I design the circuit boards, write the firmware, connect devices to the cloud and program robots, then make everything work together as one system. Every project on this page is real hardware I worked on hands-on, some on my own and many as part of strong engineering teams.",
-  availability: 'Open to full-time roles: remote, hybrid or on-site. Graduating in 2027.',
   location: 'Mumbai, India',
   callsign: 'VU27FP',
   email: 'fardinpirjade76@gmail.com',
@@ -44,7 +43,7 @@ export const mosaic = [
 // Quick proof points shown under the hero.
 export const highlights = [
   { n: '10+', label: 'hardware projects, from sensor nodes to competition robots' },
-  { n: '2', label: 'FRC Regional wins with teams whose robots I helped build and program' },
+  { n: '2', label: 'FRC Regional wins by teams whose robots I worked on' },
   { n: '20+', label: 'physiotherapists reviewed the medical devices I engineered' },
   { n: '1,500+', label: 'students taught robotics across 10+ schools' },
 ];
@@ -70,15 +69,15 @@ export const awards: {
   {
     kicker: 'FIRST Robotics Competition 2026',
     title: 'Regional winner',
-    text: "My winner's medal from the 2026 FRC Regional. Two of the teams I built and programmed robots with won the Ankara and Başkent Regionals and competed at the World Championship in Houston.",
+    text: "My winner's medal from the 2026 FRC Regional. Two of the teams whose robots I worked on won the Ankara and Başkent Regionals and competed at the World Championship in Houston.",
     image: '/images/projects/frc-robots/medal-front.webp',
     imageAlt: "My FRC 2026 winner's medal",
     link: '/projects/frc-robots/',
   },
   {
-    kicker: 'International Conference on STEM, Dec 2025',
+    kicker: 'ICSTEMSD 2026, Mar 2026',
     title: 'Research paper presented',
-    text: 'Presented our Smart Predictive Maintenance System, which warns about motor faults before a breakdown.',
+    text: 'Presented "Industrial IoT-Based Predictive Maintenance System" at the 4th International Conference on Science, Technology, Engineering and Mathematics for Sustainable Development.',
     link: '/projects/predictive-maintenance/',
   },
   {
@@ -128,15 +127,15 @@ export const jobs: {
     built: [],
   },
   {
-    when: 'Jan to Apr 2026',
+    when: 'Dec 2025 to Apr 2026',
     role: 'FRC Electronics and Programming Intern',
     org: 'The Innovation Story',
     badge: 'Regional winner 2026',
-    what: 'Built and programmed 5 FIRST Robotics Competition robots with 3 teams, covering robot code, autonomous path planning, vision and wiring harnesses. Two of the teams won the Ankara and Başkent Regionals and competed at the World Championship in Houston.',
+    what: 'Worked on 5 FIRST Robotics Competition robots with 3 teams, contributing to the robot code, autonomous path planning, vision and wiring harnesses. Two of the teams won the Ankara and Başkent Regionals and competed at the World Championship in Houston.',
     built: ['frc-robots'],
   },
   {
-    when: 'Sep to Dec 2025',
+    when: 'Sep to Nov 2025',
     role: 'Robotics Intern, National Robotics League',
     org: 'The Innovation Story',
     what: 'Assembled and tested the National Robotics League Season 1 kits, recommended technical changes to the robot control systems, and ran technical help sessions for 100+ students across 30+ teams at the national championship at IIT Bombay.',
@@ -159,6 +158,15 @@ export const certifications = [
   { name: 'Amateur Radio Licence, General Grade (VU27FP)', by: 'WPC Wing, Department of Telecommunications, Government of India', year: 'Jul 2025' },
   { name: 'Industrial, Humanoid and Service Robotics Training', by: 'Atharva College of Engineering', year: 'Oct 2024' },
   { name: 'VLSI SoC Design using Verilog HDL', by: 'Maven Silicon', year: 'Jul 2024' },
+];
+
+// Certificate scans shown on the home page. Each `file` is a PDF in public/certificates with a .webp preview of the same name.
+export const certificates = [
+  { file: 'frc-internship', title: 'FRC Internship Certificate', by: 'The Innovation Story', when: 'Dec 2025 to Apr 2026' },
+  { file: 'icstemsd-2026-paper', title: 'Paper presentation, ICSTEMSD 2026', by: 'Atharva College of Engineering', when: 'Mar 2026' },
+  { file: 'nrl-internship', title: 'NRL Internship Completion Certificate', by: 'The Innovation Story', when: 'Sep to Nov 2025' },
+  { file: 'asgs-appreciation', title: 'Certificate of Appreciation, ASGS', by: 'Atharva College of Engineering', when: '2024 to 2025' },
+  { file: 'vlsi-soc-verilog', title: 'VLSI SoC Design using Verilog HDL', by: 'Maven Silicon', when: 'Jul 2024' },
 ];
 
 export const skills = [

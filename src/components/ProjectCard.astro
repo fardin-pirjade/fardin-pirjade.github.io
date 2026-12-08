@@ -31,6 +31,7 @@ const href = `/projects/${project.id}/`;
 
 <style>
   .card {
+    position: relative;
     display: flex;
     flex-direction: column;
     border: 1px solid var(--line);
@@ -70,6 +71,10 @@ const href = `/projects/${project.id}/`;
   .where { margin: 0; font-size: 14px; color: var(--accent); font-weight: 600; }
   .ttl { margin: 0; font-size: 21px; line-height: 1.2; font-weight: 650; font-stretch: 112%; }
   .ttl a { text-decoration: none; }
+  /* The title link covers the whole card, so a click anywhere (including "View") opens the project. */
+  .ttl a::after { content: ''; position: absolute; inset: 0; z-index: 2; }
+  .card:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ttl a:focus-visible { outline: none; }
   .what { margin: 0; font-size: 15px; line-height: 1.55; color: var(--text); }
   .meta {
     margin-top: auto;

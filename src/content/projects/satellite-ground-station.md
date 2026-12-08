@@ -8,6 +8,9 @@ order: 6
 photoHint: antenna setup
 cover: /images/projects/satellite-ground-station/uhf-yagi.webp
 coverAlt: UHF crossed Yagi antenna on the college roof
+links:
+  - label: Certificate of appreciation (PDF)
+    url: /certificates/asgs-appreciation.pdf
 gallery:
   - src: /images/projects/satellite-ground-station/vhf-yagi.webp
     caption: VHF crossed Yagi during assembly
