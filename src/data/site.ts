@@ -104,11 +104,11 @@ export const jobs: {
     built: ['nrl-robot-kits'],
   },
   {
-    when: 'Aug 2024 to Dec 2025',
+    when: 'Aug 2024 to Aug 2025',
     role: 'Student Head',
     promoted: [
       { role: 'Technical Member', when: 'Aug 2024 to May 2025' },
-      { role: 'Student Head', when: 'Jun to Dec 2025' },
+      { role: 'Student Head', when: 'Jun to Aug 2025' },
     ],
     org: 'Atharva Satellite Ground Station (ASGS), Atharva College of Engineering',
     what: 'Joined as a technical member working on the UHF and VHF antennas and giving seminars on satellite communication and RF, then was promoted to Student Head to lead the team running the college satellite ground station.',

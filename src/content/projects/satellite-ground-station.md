@@ -15,6 +15,6 @@ gallery:
     caption: HF antenna on the roof
 ---
 
-At the Atharva Satellite Ground Station (ASGS) I joined as a **technical member**, working on the UHF and VHF antennas and rotator control and giving **seminars on satellite communication and RF**. In June 2025 I was **promoted to Student Head** and led the team until December 2025.
+At the Atharva Satellite Ground Station (ASGS) I joined as a **technical member**, working on the UHF and VHF antennas and rotator control and giving **seminars on satellite communication and RF**. In June 2025 I was **promoted to Student Head** and led the team until August 2025.
 
 The station uses crossed Yagi antennas for **VHF** and **UHF** satellite passes and a separate **HF** antenna.

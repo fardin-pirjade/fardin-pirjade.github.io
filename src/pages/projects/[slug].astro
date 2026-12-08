@@ -139,6 +139,11 @@ const areaLabels = p.cats.map((c) => categories.find((x) => x.id === c)?.label ?
   .prose :global(ul) { padding-left: 20px; }
   .prose :global(li) { margin: 6px 0; }
   .prose :global(li::marker) { color: var(--accent); }
+  .prose :global(.medals) { margin: 24px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 220px)); gap: 16px; }
+  .prose :global(.medals figure) { margin: 0; border: 1px solid var(--line); background: var(--band); }
+  .prose :global(.medals a) { display: block; }
+  .prose :global(.medals img) { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+  .prose :global(.medals figcaption) { padding: 8px 10px; font-size: 13px; line-height: 1.4; color: var(--muted); }
 
   .gallery { margin-top: 48px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .gallery figure { margin: 0; border: 1px solid var(--line); background: var(--band); }

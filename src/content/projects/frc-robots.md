@@ -34,4 +34,15 @@ During my internship I worked on **five FIRST Robotics Competition robots** for 
 
 ## Result
 
-Two of the teams **won the Ankara and Başkent Regionals** and went on to compete at the **FIRST World Championship in Houston**.
+Two of the teams **won the Ankara and Başkent Regionals** and went on to compete at the **FIRST World Championship in Houston**. FIRST gives a winner's medal to every member of a winning team, and this one is mine.
+
+<div class="medals">
+  <figure>
+    <a href="/images/projects/frc-robots/medal-front.webp" target="_blank" rel="noopener"><img src="/images/projects/frc-robots/medal-front.webp" alt="FRC 2026 winner's medal, front: REBUILT presented by Haas" loading="lazy" /></a>
+    <figcaption>Front: the 2026 season game, REBUILT, presented by Haas</figcaption>
+  </figure>
+  <figure>
+    <a href="/images/projects/frc-robots/medal-back.webp" target="_blank" rel="noopener"><img src="/images/projects/frc-robots/medal-back.webp" alt="FRC 2026 winner's medal, back: FIRST Robotics Competition 2026" loading="lazy" /></a>
+    <figcaption>Back: FIRST Robotics Competition 2026</figcaption>
+  </figure>
+</div>
