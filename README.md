@@ -24,7 +24,7 @@ Then open http://localhost:4321. The page reloads as you save files.
 ## Add a project
 
 1. Copy any file in `src/content/projects/`, rename it (the file name becomes the URL: `my-robot.md` → `/projects/my-robot/`).
-2. Edit the fields at the top: `title`, `where`, `summary`, `tech`, `cats` (any of `iot`, `pcb`, `robotics`, `medtech`, `radio`), `order`, and `featured: true` for a double-width card.
+2. Edit the fields at the top: `title`, `where`, `summary`, `tech`, `cats` (any of `iot`, `pcb`, `robotics`, `medtech`, `radio`), `order`, and `featured: true` for a double-width card. Optional: `badge` (a short label on the card photo, e.g. "Conference paper") and `award` (a highlighted panel with photos on the project page; see `frc-robots.md`). Achievements on the home page live in `awards` in `src/data/site.ts`.
 3. Write the story below the `---` line in Markdown.
 
 ## Add photos

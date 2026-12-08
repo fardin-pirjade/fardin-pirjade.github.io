@@ -1,13 +1,13 @@
 ---
 title: DhwaniCam acoustic camera
 where: Personal project
-summary: A 16-microphone acoustic camera that shows where sound comes from as a heat-map, designed end to end from PCB to firmware to beamforming.
+summary: A 16-microphone acoustic camera that shows where sound comes from as a heat map. Designed end to end, from the PCB to the firmware and the beamforming software.
 tech: ESP32-S3, 4-layer PCB, ESP-IDF, Python
 cats: [pcb, iot]
 order: 7
 photoHint: 3D render of the array
 cover: /images/projects/dhwanicam/heatmap-demo.webp
-coverAlt: DhwaniCam heat-map locating an air leak on a pipe and a noisy motor
+coverAlt: DhwaniCam heat map locating an air leak on a pipe and a noisy motor
 video:
   src: /images/projects/dhwanicam/heatmap-demo.mp4
   caption: Heat-map demo, produced by the real signal-processing pipeline on a simulated scene
@@ -29,10 +29,10 @@ Finding a hissing air leak or a failing bearing in a noisy plant by ear is slow,
 
 ## How it works
 
-- **16 MEMS microphones** sample at the same instant from one clock tree.
+- **16 MEMS microphones** record at exactly the same time, driven by one shared clock.
 - **Two ADAU7118 converters** turn them into 16-bit audio on one shared TDM line.
 - An **ESP32-S3** captures the stream and sends it over Wi-Fi.
-- A **Python host** runs delay-and-sum, MVDR and CLEAN-SC beamforming and draws the heat-map.
+- A **Python host** runs delay-and-sum, MVDR and CLEAN-SC beamforming and draws the heat map.
 
 ## What I designed
 

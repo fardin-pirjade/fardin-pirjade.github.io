@@ -22,10 +22,10 @@ Most robot builds are a stack of separate modules, loose wiring and several powe
 
 - **ESP32-S3** (16 MB flash, 8 MB PSRAM) with Wi-Fi and BLE.
 - **Protected power input:** 12 V LiPo through an XT30, a 10 A fuse, an IRF4905 reverse-polarity MOSFET and an SMBJ18A TVS diode.
-- **Four rails** on a **split power plane:** 12 V for motors, 6.5 V for servos, 5 V logic and 3.3 V sensors, with a separate buck converter for each so servo spikes never reset the controller.
+- **Four rails** on a **split power plane:** 12 V for motors, 6.5 V for servos, 5 V for logic and 3.3 V for sensors. The 6.5 V, 5 V and 3.3 V rails each have their own buck converter, so servo spikes never reset the controller.
 - **Four servo ports**, each with its own **polyfuse**, plus a motor driver header.
 - **Sensing:** MPU6050 IMU, two INA219 current monitors, two encoder ports and battery voltage.
-- **Expansion and I/O:** four I²C ports, two UARTs, an analog port, OLED, two WS2812B LEDs, a buzzer and buttons.
+- **Expansion and I/O:** four I2C ports, two UARTs, an analog port, OLED, two WS2812B LEDs, a buzzer and buttons.
 
 ## Design choices
 

@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { person, education, categories, mosaic, highlights, stack, jobs, skills, certifications } from '../data/site';
+import { person, education, categories, mosaic, highlights, stack, jobs, skills, certifications, awards } from '../data/site';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const bySlug = Object.fromEntries(projects.map((p) => [p.id, p]));
@@ -82,7 +82,7 @@ const filters = categories.map((c) => ({
         <div>
           <p class="kicker">01 · Work</p>
           <h2 class="h-section">Projects</h2>
-          <p class="sub">Built across internships, work experience, college teams and my own bench. Pick an area to see the work that matters to your team.</p>
+          <p class="sub">Built during internships, in college teams and on my own bench. Choose an area to see the work most relevant to your team.</p>
         </div>
         <div class="filters" role="group" aria-label="Filter projects by area">
           {
@@ -101,11 +101,41 @@ const filters = categories.map((c) => ({
     </div>
   </section>
 
+  <!-- Achievements -->
+  <section id="achievements" class="bordered">
+    <div class="wrap section">
+      <p class="kicker">02 · Recognition</p>
+      <h2 class="h-section">Achievements</h2>
+      <div class="awards">
+        {
+          awards.map((a, i) => {
+            const Tag = a.link ? 'a' : 'div';
+            return (
+              <Tag href={a.link} class:list={['award', { feature: i === 0 }]}>
+                {a.image && (
+                  <span class="award-img">
+                    <img src={a.image} alt={a.imageAlt ?? ''} loading="lazy" decoding="async" />
+                  </span>
+                )}
+                <span class="award-body">
+                  <span class="award-kicker">{a.kicker}</span>
+                  <span class="award-title">{a.title}</span>
+                  <span class="award-text">{a.text}</span>
+                  {a.link && <span class="award-more">See the project &rarr;</span>}
+                </span>
+              </Tag>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
   <!-- Experience -->
   <section id="experience" class="bordered">
     <div class="wrap section split">
       <div class="exp-side">
-        <p class="kicker">02 · Career</p>
+        <p class="kicker">03 · Career</p>
         <h2 class="h-section">Experience</h2>
         <div class="side-block">
           <h3>Education</h3>
@@ -135,7 +165,10 @@ const filters = categories.map((c) => ({
                 {j.when.endsWith('now') && <span class="now-tag">Current</span>}
               </p>
               <div class="job-card">
-                <h3 class="role">{j.role}</h3>
+                <h3 class="role">
+                  {j.role}
+                  {j.badge && <span class="role-badge">{j.badge}</span>}
+                </h3>
                 <p class="org">{j.org}</p>
                 {j.promoted && (
                   <ol class="promo" aria-label="Role progression">
@@ -173,7 +206,7 @@ const filters = categories.map((c) => ({
   <!-- Skills -->
   <section id="skills" class="bordered">
     <div class="wrap section">
-      <p class="kicker">03 · Toolbox</p>
+      <p class="kicker">04 · Toolbox</p>
       <h2 class="h-section skills-title">Skills</h2>
       <div class="skills">
         {
@@ -181,7 +214,7 @@ const filters = categories.map((c) => ({
             <div class="skill">
               <h3>{s.h}</h3>
               <ul class="skill-tags">
-                {s.items.split(', ').map((t) => <li>{t}</li>)}
+                {s.items.map((t) => <li>{t}</li>)}
               </ul>
             </div>
           ))
@@ -426,9 +459,69 @@ const filters = categories.map((c) => ({
   .chip:hover { border-color: var(--navy); }
   .chip :global(.chip-photo) { width: 40px; height: 30px; flex: none; }
 
+  /* Achievements */
+  .awards {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 20px;
+  }
+  .award {
+    display: flex;
+    text-decoration: none;
+    color: inherit;
+    background: var(--band);
+    border: 1px solid var(--line);
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+  a.award:hover { color: inherit; border-color: var(--navy); transform: translateY(-2px); box-shadow: 0 14px 32px -20px rgba(19, 34, 58, 0.45); }
+  .award-body { display: flex; flex-direction: column; gap: 6px; padding: 22px 24px; border-left: 3px solid var(--accent); flex: 1; }
+  .award-kicker { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); }
+  .award-title { font-size: 20px; font-weight: 650; font-stretch: 110%; color: var(--navy); }
+  .award-text { font-size: 15px; line-height: 1.55; color: var(--text); }
+  .award-more { margin-top: auto; padding-top: 6px; font-size: 14px; font-weight: 600; color: var(--accent); }
+
+  /* The FRC medal: a dark, larger card that fills the left column. */
+  .award.feature {
+    grid-row: span 3;
+    flex-direction: column;
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--page);
+    overflow: hidden;
+  }
+  a.award.feature:hover { color: var(--page); border-color: var(--accent); }
+  .award-img { display: block; position: relative; flex: 1; min-height: 300px; background: #0d182a; overflow: hidden; }
+  .award-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; transition: transform 0.5s ease; }
+  a.award.feature:hover .award-img img { transform: scale(1.03); }
+  .award-img::after { content: ''; position: absolute; inset: auto 0 0 0; height: 40%; background: linear-gradient(transparent, rgba(19, 34, 58, 0.85)); }
+  .feature .award-body { flex: none; border-left: 0; border-top: 3px solid var(--accent); padding: 24px 28px 28px; }
+  .feature .award-kicker { color: #e8a26e; }
+  .feature .award-title { color: #fff; font-size: 30px; }
+  .feature .award-text { color: #c9d3e1; font-size: 16px; }
+  .feature .award-more { color: #e8a26e; }
+  @media (prefers-reduced-motion: reduce) {
+    .award, .award-img img { transition: none; }
+    a.award:hover { transform: none; }
+  }
+
+  .role-badge {
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 10px;
+    padding: 3px 9px;
+    font-size: 12px;
+    font-weight: 600;
+    font-stretch: 100%;
+    letter-spacing: 0.02em;
+    color: #fff;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+
   /* Skills */
   .skills-title { margin-bottom: 40px; }
-  .skills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; }
+  .skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 48px; }
   .skill { border-top: 3px solid var(--navy); padding-top: 16px; }
   .skill h3 { margin: 0 0 12px; font-size: 18px; font-weight: 650; }
   .skill-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
@@ -454,6 +547,8 @@ const filters = categories.map((c) => ({
     .stat:nth-child(-n + 2) { border-bottom: 1px solid var(--line); }
     .chain-line { display: none; }
     .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .awards { grid-template-columns: 1fr; }
+    .award.feature { grid-row: auto; }
   }
 
   /* Phone */
@@ -498,6 +593,10 @@ const filters = categories.map((c) => ({
     .avail { font-size: 13px; border-radius: 16px; align-items: flex-start; }
     .live { margin-top: 5px; }
     .skills { grid-template-columns: 1fr; gap: 28px; }
+    .award-img { min-height: 260px; }
+    .award-body, .feature .award-body { padding: 18px 18px 20px; }
+    .feature .award-title { font-size: 26px; }
+    .role-badge { margin: 6px 0 0; display: table; }
   }
 </style>
 

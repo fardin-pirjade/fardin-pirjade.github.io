@@ -20,6 +20,17 @@ const projects = defineCollection({
     video: z
       .object({ src: z.string(), caption: z.string().optional(), frame: z.number().default(1) })
       .optional(),
+    // Short label shown on the card photo, e.g. "Regional winner 2026".
+    badge: z.string().optional(),
+    // Highlighted achievement panel on the detail page.
+    award: z
+      .object({
+        kicker: z.string(),
+        title: z.string(),
+        text: z.string(),
+        images: z.array(z.object({ src: z.string(), alt: z.string(), caption: z.string().optional() })).default([]),
+      })
+      .optional(),
     gallery: z
       .array(z.object({ src: z.string(), caption: z.string().optional() }))
       .default([]),

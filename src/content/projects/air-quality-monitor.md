@@ -1,7 +1,7 @@
 ---
 title: Portable air quality monitor
 where: Vayugna Labs internship
-summary: Tracks 9 air parameters on a single ESP32-S3 board for a ~₹5,000 BOM, against ₹18K to ₹33K for commercial monitors.
+summary: Tracks 9 air quality parameters on a single ESP32-S3 board for about ₹5,000 in parts, compared with ₹18,000 to ₹33,000 for commercial monitors.
 tech: ESP32-S3, SEN63C, SGP41
 cats: [iot, pcb]
 featured: true
@@ -32,4 +32,4 @@ Commercial monitors that measure many air parameters cost **₹18,000 to ₹33,0
 - A **protected 18650 battery** with **dual USB-C** and **pogo-pin dock** charging.
 - Buttons, a buzzer and status LEDs, sized to fit a compact enclosure.
 
-The bill of materials comes to about **₹5,000**.
+The parts cost about **₹5,000** in total.

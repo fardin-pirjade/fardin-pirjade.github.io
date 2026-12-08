@@ -1,7 +1,7 @@
 ---
 title: Light Tracker 360
 where: Personal project
-summary: A single-axis solar tracker that turns a NEMA 17 stepper motor to follow the brightest light, using light sensor readings.
+summary: A single-axis solar tracker that uses light sensors and a NEMA 17 stepper motor to follow the brightest light.
 tech: Arduino Uno, LDRs, NEMA 17, L298N
 cats: [robotics, iot]
 order: 11
